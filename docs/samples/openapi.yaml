@@ -1,0 +1,149 @@
+openapi: 3.1.0
+info:
+  title: LineWatch API
+  version: 2.4.0
+  summary: Read machine status and manage alarms on the shop floor.
+  description: |
+    The LineWatch API gives integrators read access to live machine status and
+    lets authorised systems acknowledge and resolve alarms.
+
+    **Authentication:** send a bearer token in the `Authorization` header.
+    Tokens are issued per integration by the platform team.
+
+    **Rate limit:** 600 requests per minute per token. When you exceed it, the API returns `429`.
+  contact:
+    name: LineWatch platform team (fictional sample)
+servers:
+  - url: https://api.linewatch.example.com/v2
+    description: Production (example)
+security:
+  - bearerAuth: []
+tags:
+  - name: Machines
+    description: Live status of machines on a line.
+  - name: Alarms
+    description: Machine faults and how they are handled.
+paths:
+  /lines/{lineId}/machines:
+    get:
+      tags: [Machines]
+      operationId: listMachines
+      summary: List machines on a line
+      description: Returns every machine on the line with its current state.
+      parameters:
+        - $ref: "#/components/parameters/LineId"
+        - name: state
+          in: query
+          description: Return only machines in this state.
+          schema: { $ref: "#/components/schemas/MachineState" }
+      responses:
+        "200":
+          description: Machines on the line.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Machine" }
+              example:
+                - id: press-07
+                  name: Hydraulic press 7
+                  state: running
+                  oee: 0.87
+                  updatedAt: "2027-01-11T08:15:02Z"
+        "404": { $ref: "#/components/responses/NotFound" }
+  /alarms/{alarmId}/acknowledge:
+    post:
+      tags: [Alarms]
+      operationId: acknowledgeAlarm
+      summary: Acknowledge an alarm
+      description: |
+        Marks an alarm as being handled. Acknowledging does **not** clear the
+        fault on the machine. Calling this twice is safe: the second call returns
+        the existing acknowledgement.
+      parameters:
+        - $ref: "#/components/parameters/AlarmId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [operatorId]
+              properties:
+                operatorId:
+                  type: string
+                  description: ID of the person handling the alarm.
+                  example: op-4411
+                note:
+                  type: string
+                  maxLength: 500
+                  example: Checking hydraulic pressure.
+      responses:
+        "200":
+          description: Alarm acknowledged.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Alarm" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: The alarm is already resolved.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    LineId:
+      name: lineId
+      in: path
+      required: true
+      description: Line identifier, for example `line-04`.
+      schema: { type: string }
+    AlarmId:
+      name: alarmId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    NotFound:
+      description: The line, machine or alarm does not exist.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { code: not_found, message: "Line 'line-99' does not exist." }
+  schemas:
+    MachineState:
+      type: string
+      enum: [running, idle, stopped, alarm, offline]
+    Machine:
+      type: object
+      required: [id, name, state, updatedAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        state: { $ref: "#/components/schemas/MachineState" }
+        oee:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Overall equipment effectiveness for the current shift (0–1).
+        updatedAt: { type: string, format: date-time }
+    Alarm:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        machineId: { type: string }
+        code: { type: string, example: HYD-PRESS-LOW }
+        severity: { type: string, enum: [critical, warning] }
+        status: { type: string, enum: [open, acknowledged, resolved] }
+        acknowledgedBy: { type: string }
+        acknowledgedAt: { type: string, format: date-time }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string, description: Human-readable explanation. }

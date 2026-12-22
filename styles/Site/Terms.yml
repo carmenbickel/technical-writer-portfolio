@@ -1,0 +1,9 @@
+extends: substitution
+message: "Use '%s' instead of '%s'. See the style guide."
+level: error
+ignorecase: true
+swap:
+  ack: acknowledge
+  click: select
+  tap: select
+  production line: line
