@@ -1,0 +1,30 @@
+# Carmen Bickel — Technical Writer (Software / AI)
+
+> Application portfolio for a Senior Technical Writer role. Bachelor's in Computer Science + Master's in Linguistics,
+> 15+ years in telecom, payments and AI platforms as a developer, integration consultant and Technical
+> Product Owner. EU-based (Romania), available from 11 January 2027. Built with Material for MkDocs as docs-as-code.
+
+## About
+- [Read me first](https://carmenbickel.github.io/technical-writer-portfolio/): summary and requirements-to-evidence table
+- [Profile](https://carmenbickel.github.io/technical-writer-portfolio/about/): background, skills, education
+- [Changelog](https://carmenbickel.github.io/technical-writer-portfolio/changelog/): career history as release notes
+
+## Writing samples (fictional manufacturing product "LineWatch")
+- [User guide](https://carmenbickel.github.io/technical-writer-portfolio/samples/user-guide/): acknowledge a machine alarm
+- [Runbook](https://carmenbickel.github.io/technical-writer-portfolio/samples/runbook/): gateway offline incident
+- [API reference](https://carmenbickel.github.io/technical-writer-portfolio/samples/api-reference/): OpenAPI 3.1 spec
+- [Release notes](https://carmenbickel.github.io/technical-writer-portfolio/samples/release-notes/): version 2.4
+
+## Standards
+- [Style guide](https://carmenbickel.github.io/technical-writer-portfolio/standards/style-guide/)
+- [Page templates](https://carmenbickel.github.io/technical-writer-portfolio/standards/templates/)
+
+## How I work
+- [Docs-as-code](https://carmenbickel.github.io/technical-writer-portfolio/how-i-work/docs-as-code/)
+- [AI-ready documentation](https://carmenbickel.github.io/technical-writer-portfolio/how-i-work/ai-ready-docs/)
+- [AI in my workflow](https://carmenbickel.github.io/technical-writer-portfolio/how-i-work/ai-workflow/)
+- [Scrum & docs](https://carmenbickel.github.io/technical-writer-portfolio/how-i-work/scrum/)
+- [First 30 days](https://carmenbickel.github.io/technical-writer-portfolio/how-i-work/first-30-days/)
+
+## Optional
+- [FAQ](https://carmenbickel.github.io/technical-writer-portfolio/faq/)

@@ -1,0 +1,87 @@
+site_name: Carmen Bickel — Technical Writer (Software / AI)
+site_description: >-
+  Application portfolio for the Senior Technical Writer (Software / AI) role.
+  Built as docs-as-code with Material for MkDocs, Git and GitHub Actions.
+site_author: Carmen Bickel
+site_url: https://carmenbickel.github.io/technical-writer-portfolio/
+repo_url: https://github.com/carmenbickel/technical-writer-portfolio
+repo_name: Source on GitHub
+copyright: Carmen Bickel · Written in Markdown, built with Material for MkDocs
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: teal
+      toggle: { icon: material/weather-night, name: Dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle: { icon: material/weather-sunny, name: Light mode }
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+  icon:
+    logo: material/file-document-edit-outline
+
+plugins:
+  - search
+  - swagger-ui-tag
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.highlight: { anchor_linenums: true }
+  - pymdownx.inlinehilite
+  - pymdownx.snippets: { base_path: [!relative $config_dir], check_paths: true }
+  - pymdownx.tabbed: { alternate_style: true }
+  - pymdownx.tasklist: { custom_checkbox: true }
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Read me first: index.md
+  - About me:
+      - Profile: about.md
+      - Changelog (career): changelog.md
+  - Writing samples:
+      - samples/index.md
+      - User guide: samples/user-guide.md
+      - Runbook: samples/runbook.md
+      - API reference: samples/api-reference.md
+      - Release notes: samples/release-notes.md
+  - Standards:
+      - Style guide: standards/style-guide.md
+      - Page templates: standards/templates.md
+  - How I work:
+      - Docs-as-code: how-i-work/docs-as-code.md
+      - AI-ready documentation: how-i-work/ai-ready-docs.md
+      - AI in my workflow: how-i-work/ai-workflow.md
+      - Scrum & docs: how-i-work/scrum.md
+      - First 30 days: how-i-work/first-30-days.md
+  - FAQ: faq.md
